@@ -12,20 +12,30 @@
 
 DjangoStarter v4 采用 **三段式分发** 架构，按需组合使用：
 
-```
-┌─────────────────────────────────────────────────┐
-│                   django-starter-web             │
-│          全栈模板：模板渲染 + 前端构建链路          │
-│        (HTMX / Alpine / Tailwind / DaisyUI)      │
-├─────────────────────────────────────────────────┤
-│                   django-starter-api             │
-│          API-only 模板：纯接口，无前端依赖          │
-│            (Django-Ninja / OpenAPI)              │
-├─────────────────────────────────────────────────┤
-│                   django-starter-core            │
-│          共享核心库：可复用底座能力                  │
-│     (模型基类 / 统一响应 / 鉴权 / 代码生成)        │
-└─────────────────────────────────────────────────┘
+```mermaid
+graph TB
+    subgraph Web["django-starter-web · 全栈模板"]
+        W1["模板渲染 + 前端构建链路"]
+        W2["HTMX / Alpine / TailwindCSS / DaisyUI"]
+    end
+
+    subgraph API["django-starter-api · API-only 模板"]
+        A1["纯接口，无前端依赖"]
+        A2["Django-Ninja / OpenAPI"]
+    end
+
+    subgraph Core["django-starter-core · 共享核心库"]
+        C1["模型基类 · 统一响应"]
+        C2["鉴权 · 验证码 · 配置中心"]
+        C3["代码生成 · 种子数据 · 监控"]
+    end
+
+    Web -->|"依赖"| Core
+    API -->|"依赖"| Core
+
+    style Web fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    style API fill:#fef3c7,stroke:#d97706,color:#78350f
+    style Core fill:#dcfce7,stroke:#16a34a,color:#14532d
 ```
 
 | 仓库 | 说明 | Stars |
@@ -108,18 +118,28 @@ copier copy https://github.com/djangostarter/api.git my-api
 
 # 作为库依赖
 pip install django-starter-core
+```mermaid
+graph TB
+    subgraph Web["django-starter-web · 全栈模板"]
+        W1["模板渲染 + 前端构建链路"]
+        W2["HTMX / Alpine / TailwindCSS / DaisyUI"]
+    end
+
+    subgraph API["django-starter-api · API-only 模板"]
+        A1["纯接口，无前端依赖"]
+        A2["Django-Ninja / OpenAPI"]
+    end
+
+    subgraph Core["django-starter-core · 共享核心库"]
+        C1["模型基类 · 统一响应"]
+        C2["鉴权 · 验证码 · 配置中心"]
+        C3["代码生成 · 种子数据 · 监控"]
+    end
+
+    Web -->|"依赖"| Core
+    API -->|"依赖"| Core
+
+    style Web fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    style API fill:#fef3c7,stroke:#d97706,color:#78350f
+    style Core fill:#dcfce7,stroke:#16a34a,color:#14532d
 ```
-
----
-
-## 相关资源
-
-- [DjangoStarter v3 版本开发笔记](https://blog.deali.cn/Blog/Post/a21ab29f70708e15)
-- [AI 加持下的 DjangoStarter v3.1 版本开发](https://blog.deali.cn/Blog/Post/1f6ce0f31ba1214a)
-- 历史版本：[v1](https://github.com/Deali-Axy/DjangoStarter/tree/v1) · [v2](https://github.com/Deali-Axy/DjangoStarter/tree/v2)
-
----
-
-## 规划中
-
-- **monorepo 仓库** — 统一管理 Core / API / Web，简化跨仓库开发与版本同步
